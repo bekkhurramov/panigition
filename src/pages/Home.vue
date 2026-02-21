@@ -1,13 +1,25 @@
 <template>
-  <div>
-    <Header />
-    <MainContent />
-    <Footer />
-  </div>
+<pre>{{userData}}</pre>
 </template>
-
 <script setup>
-import Header from "../components/Header.vue";
-import MainContent from "../components/MainContent.vue";
-import Footer from "../components/Footer.vue";
+import {onMounted,ref} from "vue";
+import axious from "../api/user.js";
+
+const userData = ref([])
+const loading = ref(false);
+async function getData() {
+  try {
+    loading.value = true;
+    const res=await axious.get('Leads' ,);
+    userData.value = res.data;
+  }catch(err){
+    console.log(err);
+  }
+  finally{
+    loading.value = false;
+  }
+}
+onMounted(() => {
+  getData();
+})
 </script>

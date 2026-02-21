@@ -5,9 +5,12 @@ import { createPinia } from "pinia";
 import Toast from "vue-toastification";
 import "vue-toastification/dist/index.css";
 
+import PrimeVue from 'primevue/config';
+
 const app = createApp(App);
 app.use(createPinia());
 app.use(router);
+app.use(PrimeVue);
 
 const toastOptions = {
     position: "top-right",
@@ -23,6 +26,11 @@ const toastOptions = {
     icon: true,
     rtl: false
 };
+app.use(PrimeVue, {
+    theme: {
+        preset: Aura
+    }
+});
 app.use(Toast, toastOptions);
 
 app.mount("#app");
