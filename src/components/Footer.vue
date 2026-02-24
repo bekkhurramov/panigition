@@ -10,10 +10,15 @@
         All rights reserved.
       </p>
       <div class="flex gap-6 text-sm">
-        <a href="#" class="hover:text-blue-600 ">Privacy</a>
-        <a href="#" class="hover:text-blue-600 ">Terms</a>
-        <a href="#" class="hover:text-blue-600">Contact</a>
+        <router-link class="hover:text-blue-600 " to="/coin"/>
+        <router-link to="/group" >group</router-link>
+        <router-link to="/login" >login</router-link>
+        <router-link to="/staies">staties</router-link>
+        <router-link to="/users">users</router-link>
       </div>
     </div>
   </footer>
 </template>
+<script setup lang="ts">
+import Group from "../pages/Group.vue";
+</script>

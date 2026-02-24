@@ -2,7 +2,7 @@ import {createRouter, createWebHistory} from "vue-router";
 import Login from "../pages/Login.vue";
 import Home from "../pages/Home.vue";
 import {useAuthStore} from "../store/Auth.js";
-import Expenses from "../pages/expenses.vue";
+import Group from "../pages/Group.vue";
 import Coin from "../pages/Coin.vue";
 import Users from "../pages/Users.vue";
 import Staties from "../pages/Staties.vue";
@@ -17,9 +17,9 @@ const routes = [
         }
     },
     {
-        path: "/expenses",
+        path: "/group",
         name: "expenses",
-        component: Expenses,
+        component: Group,
         meta: {
             requiresAuth: true
         }
